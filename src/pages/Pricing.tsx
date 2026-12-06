@@ -40,7 +40,7 @@ export function Pricing() {
         </button>
       )}
       <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
-        iOS app Lifetime is $4.99 in the App Store (separate purchase).
+        The iOS app Lifetime is a separate purchase in the App Store.
       </p>
       <Paywall
         open={open}

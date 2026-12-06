@@ -1,7 +1,7 @@
 import { ALGS, moveNotation } from '../cube/model'
 
 export const FREE_RUNS = 1
-export const LIFETIME_PRICE_LABEL = '$9.99'
+export const LIFETIME_PRICE_LABEL = '$4.99'
 export const PRODUCT_NAME = 'CubeEasy Lifetime'
 
 export const FORMULA_ROWS = [

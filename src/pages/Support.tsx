@@ -12,7 +12,7 @@ export function Support() {
       <p>
         CubeEasy on the web is a beginner tutor for a classic 3×3 cube. One full course is
         free in this browser, and it counts when you finish it. Lifetime is a one-time unlock
-        of US $9.99, with no subscription and no ads.
+        of US $4.99, with no subscription and no ads.
       </p>
 
       <h2>Email</h2>

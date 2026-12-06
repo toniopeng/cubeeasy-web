@@ -146,7 +146,7 @@ export function Terms() {
 
       <h2>Lifetime</h2>
       <p>
-        After that free course, Lifetime is a one-time purchase of <strong>US $9.99</strong> for
+        After that free course, Lifetime is a one-time purchase of <strong>US $4.99</strong> for
         this website. It is a digital good: not a physical cube, and not a subscription. There
         are no ads. Lifetime applies to the web tutor on the browser where the purchase is
         honored.
@@ -200,7 +200,7 @@ export function Terms() {
         To the extent the law allows, PENG TAO is not liable for indirect loss, such as lost
         practice time or a contest you entered on your own. If we are liable for something
         directly related to this website, that amount is limited to what you paid for web
-        Lifetime (US $9.99), or nothing if you only used the free course. This limit does not
+        Lifetime (US $4.99), or nothing if you only used the free course. This limit does not
         apply where the law where you live says it cannot.
       </p>
 

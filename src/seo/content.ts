@@ -1,6 +1,7 @@
 /** Keep the free-run count and price aligned with src/data/course.ts. */
 const FREE_RUNS = 1
-const LIFETIME_PRICE_LABEL = '$9.99'
+const LIFETIME_PRICE_AMOUNT = '4.99'
+const LIFETIME_PRICE_LABEL = `$${LIFETIME_PRICE_AMOUNT}`
 
 /** Brand-facing title. No puzzle-trademark or speed-timer wording. */
 export const HOME_TITLE = 'CubeEasy — Learn to solve a 3×3 cube'
@@ -112,7 +113,7 @@ export function pageDescription(path: string): string {
     case '/privacy':
       return 'CubeEasy stores free-run progress in this browser only. Cloudflare Web Analytics does not use cookies. Lifetime checkout is sold by Paddle as Merchant of Record.'
     case '/terms':
-      return 'Terms for CubeEasy, an independent 3×3 tutor by PENG TAO. One finished course is free, then Lifetime for US $9.99 once via Paddle. Not affiliated with Rubik’s Brand Ltd.'
+      return `Terms for CubeEasy, an independent 3×3 tutor by PENG TAO. One finished course is free, then Lifetime for US ${LIFETIME_PRICE_LABEL} once via Paddle. Not affiliated with Rubik’s Brand Ltd.`
     case '/copyright':
       return '© 2026 PENG TAO. Copyright in the CubeEasy website, software, and lesson text. Classic-cube trademarks belong to their owners.'
     default:
@@ -160,7 +161,7 @@ export function buildJsonLd(root: string) {
           },
           {
             '@type': 'Offer',
-            price: '9.99',
+            price: LIFETIME_PRICE_AMOUNT,
             priceCurrency: 'USD',
             description: 'Lifetime unlock, one-time, no subscription',
             url: url('/pricing'),
