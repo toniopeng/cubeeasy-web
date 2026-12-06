@@ -123,6 +123,7 @@ export function Learn() {
   const [showPaywall, setShowPaywall] = useState(false)
   const [showFormulas, setShowFormulas] = useState(false)
   const [pendingStep, setPendingStep] = useState<number | null>(null)
+  const [pendingFormulas, setPendingFormulas] = useState(false)
   const [titleIn, setTitleIn] = useState(false)
 
   useEffect(() => {
@@ -190,6 +191,29 @@ export function Learn() {
     }
     setPendingStep(null)
     coach.start(target)
+  }
+
+  function openFormulas() {
+    // Same gate as a new course: the unused free course, or Lifetime.
+    if (!canStartCourse(ent)) {
+      setPendingFormulas(true)
+      setShowPaywall(true)
+      return
+    }
+    setPendingFormulas(false)
+    setShowFormulas(true)
+  }
+
+  function resumeBlocked() {
+    if (pendingStep != null) {
+      const s = pendingStep
+      setPendingStep(null)
+      coachRef.current?.start(s)
+    }
+    if (pendingFormulas) {
+      setPendingFormulas(false)
+      setShowFormulas(true)
+    }
   }
 
   function onAdvance() {
@@ -290,7 +314,7 @@ export function Learn() {
               CubeEasy
               <span className="visually-hidden">, beginner tutor to learn to solve a 3×3 cube</span>
             </h1>
-            <button className="formulas-btn" onClick={() => setShowFormulas(true)} aria-label="Formulas">
+            <button className="formulas-btn" onClick={openFormulas} aria-label="Formulas">
               <FormulaIcon />
             </button>
           </div>
@@ -380,21 +404,13 @@ export function Learn() {
         allowSimulate={allowSimulate}
         onClose={() => {
           setShowPaywall(false)
-          if (ent.isLifetime && pendingStep != null) {
-            const s = pendingStep
-            setPendingStep(null)
-            coachRef.current?.start(s)
-          }
+          if (ent.isLifetime) resumeBlocked()
         }}
         onUnlocked={() => {
           const next = unlockLifetime(ent)
           setEnt(next)
           setShowPaywall(false)
-          if (pendingStep != null) {
-            const s = pendingStep
-            setPendingStep(null)
-            coachRef.current?.start(s)
-          }
+          resumeBlocked()
         }}
       />
       <FormulasSheet open={showFormulas} onClose={() => setShowFormulas(false)} />
